@@ -18,6 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\HomePageApp.Private\HomePageApp.Private\HomePageApp.Private.csproj" />
     <ProjectReference Include="..\HomePageApp.Core\HomePageApp.Core.csproj" />
     <ProjectReference Include="..\HomePageApp.Infrastructure\HomePageApp.Infrastructure.csproj" />
   </ItemGroup>

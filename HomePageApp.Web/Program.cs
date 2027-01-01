@@ -2,6 +2,7 @@ using HomePageApp.Core.Interfaces.Identity;
 using HomePageApp.Core.Models.Google;
 using HomePageApp.Infrastructure.Identity;
 using HomePageApp.Infrastructure.Services.Google.GoogleAuth;
+using HomePageApp.Private;
 using HomePageApp.Web.Components;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
@@ -16,6 +17,7 @@ builder.Services.AddRazorComponents()
 
 builder.Services.AddCascadingAuthenticationState();
 builder.Services.AddInfrastructureServices(builder.Configuration);
+builder.Services.AddPrivateServices(builder.Configuration);
 
 var app = builder.Build();
 
@@ -36,10 +38,12 @@ app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode()
     .AllowAnonymous();
 
+var downloadsPath = Path.Combine(builder.Environment.ContentRootPath, "downloads");
+Directory.CreateDirectory(downloadsPath);
+
 app.UseStaticFiles(new StaticFileOptions
 {
-    FileProvider = new PhysicalFileProvider(
-        Path.Combine(builder.Environment.ContentRootPath, "downloads")),
+    FileProvider = new PhysicalFileProvider(downloadsPath),
     RequestPath = "/downloads"
 });
 

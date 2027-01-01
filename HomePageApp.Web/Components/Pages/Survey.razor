@@ -1,0 +1,6 @@
+@page "/Survey"
+@using Microsoft.AspNetCore.Authorization
+@using HomePageApp.Private.Components
+@attribute [Authorize(Roles = "Admin")]
+
+<DailySurvey />

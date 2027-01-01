@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="../HomePageApp.Private/HomePageApp.Private/HomePageApp.Private.csproj" Id="397bcaf5-3520-48ee-994b-828d116593cc" />
   <Project Path="HomePageApp.Core/HomePageApp.Core.csproj" />
   <Project Path="HomePageApp.Infrastructure/HomePageApp.Infrastructure.csproj" />
   <Project Path="HomePageApp.Web/HomePageApp.Web.csproj" />
