@@ -122,8 +122,8 @@ namespace HomePageApp.Infrastructure.Repositories
             return await context.Bills.Where(b => b.UserId == userId
                                                || context.BillShareDefinitions.Any(s => s.OwnerId == b.UserId && s.ShareWithId == userId)
                                             )
-                                      .OrderBy(b => b.Name)
-                                      .ThenByDescending(b => b.NextDue)
+                                      .OrderBy(b => b.NextDue)
+                                      .ThenBy(b => b.Name)
                                       .ToListAsync<Bill>();
         }
 
